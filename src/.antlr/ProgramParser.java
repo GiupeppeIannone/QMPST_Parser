@@ -20,7 +20,7 @@ public class ProgramParser extends Parser {
 		T__9=10, T__10=11, T__11=12, T__12=13, T__13=14, T__14=15, T__15=16, T__16=17, 
 		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, T__22=23, T__23=24, 
 		T__24=25, T__25=26, T__26=27, T__27=28, T__28=29, T__29=30, T__30=31, 
-		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, PAULI=37, CONSTANT=38, 
+		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, CONSTANT=37, PAULI=38, 
 		VAR=39, PROCNAME=40, BASETYPE=41, TYPEVAR=42, END=43, ID=44, WS=45;
 	public static final int
 		RULE_prog = 0, RULE_multipartySystems = 1, RULE_process = 2, RULE_varList = 3, 
@@ -51,7 +51,7 @@ public class ProgramParser extends Parser {
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
-			null, "PAULI", "CONSTANT", "VAR", "PROCNAME", "BASETYPE", "TYPEVAR", 
+			null, "CONSTANT", "PAULI", "VAR", "PROCNAME", "BASETYPE", "TYPEVAR", 
 			"END", "ID", "WS"
 		};
 	}
@@ -1777,7 +1777,7 @@ public class ProgramParser extends Parser {
 		"\u0000\u0000\u00c5\u00c1\u0001\u0000\u0000\u0000\u00c6\u000b\u0001\u0000"+
 		"\u0000\u0000\u00c7\u00c8\u0005,\u0000\u0000\u00c8\r\u0001\u0000\u0000"+
 		"\u0000\u00c9\u00ca\u0005,\u0000\u0000\u00ca\u000f\u0001\u0000\u0000\u0000"+
-		"\u00cb\u00cc\u0006\b\uffff\uffff\u0000\u00cc\u00cf\u0005&\u0000\u0000"+
+		"\u00cb\u00cc\u0006\b\uffff\uffff\u0000\u00cc\u00cf\u0005%\u0000\u0000"+
 		"\u00cd\u00cf\u0005\'\u0000\u0000\u00ce\u00cb\u0001\u0000\u0000\u0000\u00ce"+
 		"\u00cd\u0001\u0000\u0000\u0000\u00cf\u00e7\u0001\u0000\u0000\u0000\u00d0"+
 		"\u00d1\n\t\u0000\u0000\u00d1\u00d2\u0005\u001b\u0000\u0000\u00d2\u00e6"+
@@ -1803,7 +1803,7 @@ public class ProgramParser extends Parser {
 		"\u00f4\u00f5\u0005\'\u0000\u0000\u00f5\u00f6\u0005\u000b\u0000\u0000\u00f6"+
 		"\u00f7\u0005\u0005\u0000\u0000\u00f7\u0103\u0003\u0004\u0002\u0000\u00f8"+
 		"\u00f9\u0005#\u0000\u0000\u00f9\u00fa\u0005\u0018\u0000\u0000\u00fa\u00fb"+
-		"\u0005\u0019\u0000\u0000\u00fb\u00fc\u0005%\u0000\u0000\u00fc\u00fd\u0005"+
+		"\u0005\u0019\u0000\u0000\u00fb\u00fc\u0005&\u0000\u0000\u00fc\u00fd\u0005"+
 		"\u001a\u0000\u0000\u00fd\u00fe\u0005\t\u0000\u0000\u00fe\u00ff\u0005\'"+
 		"\u0000\u0000\u00ff\u0100\u0005\u000b\u0000\u0000\u0100\u0101\u0005\u0005"+
 		"\u0000\u0000\u0101\u0103\u0003\u0004\u0002\u0000\u0102\u00ea\u0001\u0000"+

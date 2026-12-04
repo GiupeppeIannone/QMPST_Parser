@@ -55,8 +55,8 @@ unitop
     ;
 
 //Tokens
+CONSTANT: [1-9]*[0-9];
 PAULI: [0-3];
-CONSTANT: [1-9][0-9]*;
 VAR: [a-z];
 PROCNAME: [A-Z];
 

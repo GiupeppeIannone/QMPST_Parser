@@ -234,7 +234,7 @@ public class myFrame extends JFrame implements ActionListener {
                 outputLabel.setText("il tipaggio è corretto");
             } else {
                 System.out.println("ERRORE");
-                outputLabel.setText("il tipaggio è ERRATO");
+                outputLabel.setText("il tipaggio è ERRATO:\n" + typeChecker.errors);
             }
         }
         else if (e.getSource() == addGamma) {
@@ -265,8 +265,8 @@ public class myFrame extends JFrame implements ActionListener {
                 outputLabel.setText("Variabile già presente in Delta");
                 return;
             }
-            if (!initDeltaField.getText().matches("-q-[a-z]")) {
-                outputLabel.setText("la variabile in Delta ha bisogno del suffisso -q-");
+            if (!initDeltaField.getText().matches("[a-z]")) {
+                outputLabel.setText("la variabile in Delta non rispetta la forma richiesta");
                 return;
             }
             initialDelta.put(initDeltaField.getText(), "qbit");

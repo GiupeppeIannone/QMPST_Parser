@@ -36,6 +36,7 @@ public class TypeChecker {
     public Map<String, ProgramType> programTypeMap;
     public Map<String, LocalType> localTypesMap;
     public Map<String, LocalType> aliases;
+    public String errors;
 
     /*
      * private Map<String, String> Gamma = new HashMap<>();
@@ -59,6 +60,7 @@ public class TypeChecker {
             }
         }
         this.aliases = new HashMap<>();
+        this.errors = "";
     }
 
     public boolean check() {
@@ -70,12 +72,14 @@ public class TypeChecker {
             return false;
         }
         for (String participantString : localTypesMap.keySet()) {
-            if (participantString.equals("Env")) continue;
-            ret = ret && this.checkParticipant(localTypesMap.get(participantString),
+            //if (participantString.equals("Env")) continue;
+            boolean temp = this.checkParticipant(localTypesMap.get(participantString),
                     programTypeMap.get(participantString), new HashMap<>(), new HashMap<>(), new HashMap<>());
-            if (!ret) {
+            if (temp == false) {
                 System.err.println("Errore in tipaggio di: " + participantString);
+                errors = errors + participantString + "; ";
             }
+            ret = ret && temp;
         }
         return ret;
     }
@@ -244,7 +248,6 @@ public class TypeChecker {
         return false;
     }
 
-    // TODO: Implementare tutte le regole per le variabili
     private boolean checkVar(String basicType, String varString, Map<String, String> gamma, Map<String, String> delta) {
         if ((varString.equals("0") || varString.equals("1")) && basicType.equals("bit"))
             return true;
