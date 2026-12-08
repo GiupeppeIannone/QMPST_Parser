@@ -16,6 +16,9 @@ public class Inaction extends ProgramType {
         return retString;
     }
 
-    
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitInaction(this);
+    }
     
 }

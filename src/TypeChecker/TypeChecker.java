@@ -25,6 +25,7 @@ import ProgramType.Measurement;
 import ProgramType.ProgramType;
 import ProgramType.Selection;
 import ProgramType.UnitOp;
+import ProgramType.programFreeVars;
 import ProjectionAlgorithm.ASTParticipantVisitor;
 import ProjectionAlgorithm.ProjectionVisitor;
 
@@ -36,6 +37,8 @@ public class TypeChecker {
     public Map<String, ProgramType> programTypeMap;
     public Map<String, LocalType> localTypesMap;
     public Map<String, LocalType> aliases;
+    public Map<String, String> initialGamma;
+    public Map<String, String> initialDelta;
     public String errors;
 
     /*
@@ -44,11 +47,20 @@ public class TypeChecker {
      * private Map<String, String[]> Theta = new HashMap<>();
      */
 
-    public TypeChecker(GlobalType globalType, Map<String, ProgramType> programTypeMap) {
+    public TypeChecker(GlobalType globalType, Map<String, ProgramType> programTypeMap, Map<String, String> initGamma,
+            Map<String, String> initDelta) {
         // TODO: mettere delle guard condition;
         this.globalType = globalType;
+        this.initialGamma = new HashMap<>();
+        this.initialDelta = new HashMap<>();
         this.programTypeMap = new HashMap<>();
         this.programTypeMap.putAll(programTypeMap);
+        if (initGamma != null) {
+            this.initialGamma.putAll(initGamma);
+        }
+        if (initDelta != null) {
+            this.initialDelta.putAll(initDelta);
+        }
         ASTParticipantVisitor pt = new ASTParticipantVisitor();
         Set<String> participants = globalType.accept(pt);
         if (!participants.isEmpty()) {
@@ -72,9 +84,16 @@ public class TypeChecker {
             return false;
         }
         for (String participantString : localTypesMap.keySet()) {
-            //if (participantString.equals("Env")) continue;
+            // if (participantString.equals("Env")) continue;
+            Map<String, String> tmpDelta = new HashMap<>();
+            if (!initialDelta.isEmpty()) {
+                programFreeVars visitor = new programFreeVars();
+                Set<String> fv = programTypeMap.get(participantString).accept(visitor);
+                tmpDelta.putAll(initialDelta);
+                tmpDelta.keySet().retainAll(fv);
+            }
             boolean temp = this.checkParticipant(localTypesMap.get(participantString),
-                    programTypeMap.get(participantString), new HashMap<>(), new HashMap<>(), new HashMap<>());
+                    programTypeMap.get(participantString), new HashMap<>(), tmpDelta, new HashMap<>());
             if (temp == false) {
                 System.err.println("Errore in tipaggio di: " + participantString);
                 errors = errors + participantString + "; ";
@@ -110,7 +129,8 @@ public class TypeChecker {
         }
 
         // Regola T-meas
-        if (programType instanceof Measurement r1) { //TODO: come da altre parti, modificare la gestione di measurement con più variabili misurate
+        if (programType instanceof Measurement r1) { // TODO: come da altre parti, modificare la gestione di measurement
+                                                     // con più variabili misurate
             boolean ret = true;
             ret = ret && checkVar("qbit", r1.measuredVars[0], gamma, delta);
             gamma.put(r1.variable, "bit");
@@ -146,8 +166,10 @@ public class TypeChecker {
         // Regola T-if
         if (programType instanceof Conditional r1) {
             boolean ret = checkVar("bit", r1.expression, gamma, new HashMap<>());
-            if(ret) ret = ret && checkParticipant(localType, r1.optionA, gamma, delta, theta);
-            if(ret) ret = ret && checkParticipant(localType, r1.optionB, gamma, delta, theta);
+            if (ret)
+                ret = ret && checkParticipant(localType, r1.optionA, gamma, delta, theta);
+            if (ret)
+                ret = ret && checkParticipant(localType, r1.optionB, gamma, delta, theta);
             return ret;
         }
 
@@ -172,7 +194,8 @@ public class TypeChecker {
                     ret = ret && checkParticipant(r1.branches.get(keyString).continuation,
                             r2.branches.get(keyString).continuation, gamma, delta, theta);
                 } else {
-                    if (!(r2.branches.get(keyString).vars.length == 1 && r2.branches.get(keyString).vars[0] == "unit")) {
+                    if (!(r2.branches.get(keyString).vars.length == 1
+                            && r2.branches.get(keyString).vars[0] == "unit")) {
                         gamma.put(r2.branches.get(keyString).vars[0], r1.branches.get(keyString).type);
                     }
                     ret = ret && checkParticipant(r1.branches.get(keyString).continuation,
@@ -195,7 +218,6 @@ public class TypeChecker {
          * }
          */
 
-        
         // Regola T-def
         if (localType instanceof LRecursion r1 && programType instanceof Definition r2) {
             boolean ret = true;
@@ -233,8 +255,9 @@ public class TypeChecker {
             }
 
             if (LocalTypeComparator.equivalent(theta.get(r1.procName).returnType(), local)) {
-                if (r1.arguments.length != theta.get(r1.procName).types().size()) return false;
-                
+                if (r1.arguments.length != theta.get(r1.procName).types().size())
+                    return false;
+
                 boolean ret = true;
                 for (int i = 0; i < theta.get(r1.procName).types().size(); i++) {
                     ret = ret && checkVar(theta.get(r1.procName).types().get(i), r1.arguments[i], gamma, delta);

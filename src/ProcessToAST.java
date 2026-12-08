@@ -128,7 +128,10 @@ public class ProcessToAST extends ProgramBaseVisitor<ProgramType> {
 
     @Override
     public ProgramType visitPauliTransformation(ProgramParser.PauliTransformationContext ctx) {
-        String opType = "σ_{" + ctx.PAULI().getText() + "}";
+        String opType = null;
+        if (ctx.pauli.getText().matches("[0-3]")) {
+            opType = "σ_{" + ctx.pauli.getText() + "}";
+        } else System.err.println("Errore nella funzione di Pauli: numero di funzione errato");
         String[] var = new String[1];
         var[0] = ctx.VAR().getText();
         ProgramType cont = this.visit(ctx.process());
@@ -149,7 +152,7 @@ public class ProcessToAST extends ProgramBaseVisitor<ProgramType> {
             }
         } else {
             expressionArray = new String[1];
-            expressionArray[1] = "unit";
+            expressionArray[0] = "unit";
         }
 
         ProgramType cont = this.visit(ctx.process());

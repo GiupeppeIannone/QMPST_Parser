@@ -228,7 +228,7 @@ public class myFrame extends JFrame implements ActionListener {
             ParseTree antlrProgramTree = programParser.prog();
             SystemToAST programVisitor = new SystemToAST();
             Map<String, ProgramType> systemsMap = programVisitor.visit(antlrProgramTree);
-            TypeChecker typeChecker = new TypeChecker(global, systemsMap);
+            TypeChecker typeChecker = new TypeChecker(global, systemsMap, initialGamma, initialDelta);
             if (typeChecker.check()) {
                 System.out.println("tipo verificato");
                 outputLabel.setText("il tipaggio è corretto");
@@ -242,13 +242,21 @@ public class myFrame extends JFrame implements ActionListener {
                 outputLabel.setText("Inserire un nome di variabile");
                 return; 
             }
-            if (initGammaTypeField.getText().isEmpty() || !(List.of("bit", "unit", "int").contains(initGammaTypeField.getText()))) {
+            if (initGammaTypeField.getText().isEmpty() || !(List.of("bit", "unit").contains(initGammaTypeField.getText()))) {
                 System.out.println(initGammaTypeField.getText());
                 outputLabel.setText("Inserire un tipo di variabile valido");
                 return;
             }
+            if (!initDeltaField.getText().matches("[a-z]")) {
+                outputLabel.setText("la variabile in Gamma non rispetta la forma richiesta");
+                return;
+            }
             if (initialGamma.containsKey(initGammaVarField.getText())) {
                 outputLabel.setText("Il nome della variabile è già usata in Gamma");
+                return;
+            }
+            if (initialDelta.containsKey(initGammaVarField.getText())) {
+                outputLabel.setText("Il nome della variabile è già usata in Delta");
                 return;
             }
             initialGamma.put(initGammaVarField.getText(), initGammaTypeField.getText());
@@ -263,6 +271,10 @@ public class myFrame extends JFrame implements ActionListener {
             }
             if (initialDelta.containsKey(initDeltaField.getText())) {
                 outputLabel.setText("Variabile già presente in Delta");
+                return;
+            }
+            if (initialGamma.containsKey(initDeltaField.getText())) {
+                outputLabel.setText("Variabile già presente in Gamma");
                 return;
             }
             if (!initDeltaField.getText().matches("[a-z]")) {

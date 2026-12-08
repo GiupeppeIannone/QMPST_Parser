@@ -20,5 +20,8 @@ public class Branching extends ProgramType {
         return "procTYpe: Branching; participant: " + participant + "; branches: {" + branchString + "}";
     }
 
-    
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitBranching(this);
+    }
 }

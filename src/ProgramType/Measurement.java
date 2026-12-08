@@ -20,5 +20,11 @@ public class Measurement extends ProgramType {
         retString += "Continuation: {" + this.continuation.toString() + "}";
         return retString;
     }
+
+
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitMeasurement(this);
+    }
     
 }

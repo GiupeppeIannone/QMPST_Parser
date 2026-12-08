@@ -2,7 +2,7 @@ package ProgramType;
 
 import java.util.Arrays;
 
-public class ProgBranch {
+public class ProgBranch implements VisitableProg {
     public String label;
     public String[] vars;
     public ProgramType continuation;
@@ -18,4 +18,8 @@ public class ProgBranch {
         return "label: " + label + "; vars: " + Arrays.toString(vars) + ", continuation: {" + continuation + "}";
     }
     
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitProgBranch(this);
+    }
 }

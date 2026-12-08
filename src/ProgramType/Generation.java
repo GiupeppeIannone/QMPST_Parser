@@ -17,5 +17,8 @@ public class Generation extends ProgramType {
         return retString;
     }
 
-    
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitGeneration(this);
+    }
 }

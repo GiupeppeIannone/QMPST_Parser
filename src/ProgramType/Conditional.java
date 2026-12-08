@@ -16,5 +16,8 @@ public class Conditional extends ProgramType {
         return "procType: Conditional; expression: " + expression + "; optionA: {" + optionA.toString() + "}; optionB: {" + optionB.toString() + "}";
     }
 
-    
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitConditional(this);
+    }
 }

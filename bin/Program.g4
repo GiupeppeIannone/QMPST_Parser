@@ -47,16 +47,11 @@ expression
 unitop
     : 'H''(' VAR ')' '.' process                                                                #Hadamar
     | 'CNot''(' VAR ',' VAR ')' '.' process                                                     #ControlledNot
-    | 'σ''_''{'PAULI'}''(' VAR ')' '.' process                                                  #PauliTransformation
-    /* | 'hd''(' VAR ')' '.' process
-    | 'tl''(' VAR ')' '.' process
-    | 'fst''(' VAR ')' '.' process
-    | 'snd''(' VAR ')' '.' process */
+    | 'σ''_''{'pauli=CONSTANT'}''(' var=VAR ')' '.' process                                                  #PauliTransformation
     ;
 
 //Tokens
 CONSTANT: [1-9]*[0-9];
-PAULI: [0-3];
 VAR: [a-z];
 PROCNAME: [A-Z];
 

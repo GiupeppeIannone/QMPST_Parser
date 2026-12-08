@@ -22,6 +22,11 @@ public class Definition extends ProgramType{
     }
 
     @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitDefinition(this);
+    }
+
+    @Override
     public String toString() {
         return "procType: Definition; procName: " + procName + "; arguments: " + Arrays.toString(classicalArguments) + ',' + Arrays.toString(linearArguments) + "; proc: {" + proc + "}; prog: {" + prog + "}";
     } 

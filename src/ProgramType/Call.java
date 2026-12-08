@@ -16,5 +16,8 @@ public class Call extends ProgramType {
         return "procType: Call; procName: " + procName + ", arguments: " + Arrays.toString(arguments);
     }
     
-    
+    @Override
+    public <T> T accept(ProgVisitor<T> visitor) {
+        return visitor.visitCall(this);
+    }
 }
