@@ -7,6 +7,11 @@ The project can be compiled using the Java compiler (Java Development Kit (JDK) 
 mkdir -p bin
 javac -cp "lib/antlr-4.13.2-complete.jar" -d bin $(find src -name "*.java")
 ```
+Or, for Windows OS,
+```bash
+mkdir -p bin
+javac -cp "lib/antlr-4.13.2-complete.jar" -d bin (Get-ChildItem -Path src -Recurse -Filter *.java).FullName
+```
 This creates the ".class" object files from the source files found in "./src". Then to run the application, for Linux/Mac:
 ```bash
 java -cp "bin:lib/antlr-4.13.2-complete.jar" QMPST_TypingChecker
