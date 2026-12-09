@@ -32,7 +32,7 @@ public class myFrame extends JFrame implements ActionListener {
     JPanel inputHelperPanel, inputPanel, inputSubPanel1, inputSubPanel2, outputPanel;
     JButton recButton, sndButton, rcvButton, pauliButton;
     JTextField globalTypeField, systemsField;
-    JLabel outputLabel;
+    JTextArea outputLabel;
 
     JButton debugGlobalButton, debugSystemButton, calculationButton;
 
@@ -101,8 +101,8 @@ public class myFrame extends JFrame implements ActionListener {
         initGammaVarField = new JTextField();
         initGammaTypeField = new JTextField();
         initDeltaField = new JTextField();
-        globalTypeField.setPreferredSize(new Dimension(350, 100));
-        systemsField.setPreferredSize(new Dimension(350, 100));
+        // globalTypeField.setPreferredSize(new Dimension(350, 100));
+        // systemsField.setPreferredSize(new Dimension(350, 100));
         initGammaVarField.setPreferredSize(new Dimension(100, 30));
         initGammaTypeField.setPreferredSize(new Dimension(100, 30));
         initDeltaField.setPreferredSize(new Dimension(100, 30));
@@ -112,10 +112,21 @@ public class myFrame extends JFrame implements ActionListener {
         addDelta.addActionListener(this);
         addedGammaVars = new JLabel("\u0393 :");
         addedDeltaVars = new JLabel("\u0394 :");
+
+        //Adding a scrollPane in input fields
+        JScrollPane globalScrollPane = new JScrollPane(globalTypeField);
+        globalScrollPane.setPreferredSize(new Dimension(350, 100));
+        globalScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+        globalScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        JScrollPane systemScrollPane = new JScrollPane(systemsField);
+        systemScrollPane.setPreferredSize(new Dimension(350, 100));
+        systemScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+        systemScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+
         inputSubPanel1.add(title1);
-        inputSubPanel1.add(globalTypeField);
+        inputSubPanel1.add(globalScrollPane);
         inputSubPanel2.add(title2);
-        inputSubPanel2.add(systemsField);
+        inputSubPanel2.add(systemScrollPane);
         gammaSubPanel.add(addedGammaVars);
         gammaSubPanel.add(initGammaVarField);
         gammaSubPanel.add(initGammaTypeField);
@@ -126,7 +137,11 @@ public class myFrame extends JFrame implements ActionListener {
 
         outputPanel = new JPanel();
         outputPanel.setLayout(new FlowLayout());
-        outputLabel = new JLabel("OUTPUT");
+        outputLabel = new JTextArea("OUTPUT");
+        outputLabel.setEditable(false);
+        outputLabel.setLineWrap(true);
+        outputLabel.setWrapStyleWord(true);
+        outputLabel.setBackground(new Color(160, 160, 160));
         outputLabel.setPreferredSize(new Dimension(200, 200));
         calculationButton = new JButton("CHECK");
         // debugGlobalButton = new JButton("GLOBAL");
